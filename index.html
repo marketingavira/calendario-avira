@@ -185,6 +185,7 @@ const DIAS=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feir
 const ST={pendente:'Aguardando aprovação',aprovado:'Aprovado',ajustes:'Pedido de ajuste'};
 let me=null, cals=[], cal=null, posts=[], coms={}, urls={};
 let recovery=false;
+if(/type=(invite|recovery)/.test(location.hash))recovery=true;
 
 /* ---------- login ---------- */
 function showLogin(mode){
