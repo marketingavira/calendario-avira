@@ -7,141 +7,223 @@
 <title>Calendário do feed · Ávira</title>
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f0ec;--paper:#fbf9f7;--ink:#3E0F00;--soft:#6f564b;--car:#955B1F;--line:#ddd2c8;--ok:#4d6b3c;--warn:#b5651d}
+:root{--bg:#efe9e3;--paper:#faf7f4;--card:#fdfbf9;--ink:#3E0F00;--soft:#7a6157;--mute:#a8968c;--car:#955B1F;--rose:#DAC6C6;--off:#D1CCC7;--line:#e2d8ce;--ok:#5b7a4a;--warn:#c0712a;--sh:0 1px 2px rgba(62,15,0,.04),0 12px 32px -12px rgba(62,15,0,.14)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Montserrat,system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0;font-weight:300}
 button,input,textarea,select{font:inherit;color:inherit}
-.btn{font-size:14px;font-weight:400;letter-spacing:.03em;background:transparent;border:1px solid var(--ink);padding:10px 20px;min-height:44px;cursor:pointer}
+:focus-visible{outline:2px solid var(--car);outline-offset:3px}
+.hidden{display:none!important}
+.cap{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--car)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:400;letter-spacing:.06em;background:transparent;border:1px solid var(--ink);padding:0 22px;height:44px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .btn:hover{background:var(--ink);color:var(--paper)}
 .btn.solid{background:var(--ink);color:var(--paper)}
 .btn.solid:hover{background:var(--car);border-color:var(--car)}
-.btn.small{min-height:36px;padding:6px 14px;font-size:13px}
+.btn.car{background:var(--car);border-color:var(--car);color:#fff}
+.btn.car:hover{background:var(--ink);border-color:var(--ink)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
 .btn:disabled{opacity:.5;cursor:default}
-.link{background:none;border:0;padding:0;color:var(--car);text-decoration:underline;cursor:pointer;font-size:14px}
-:focus-visible{outline:2px solid var(--car);outline-offset:3px}
-input,textarea,select{width:100%;background:var(--paper);border:1px solid var(--line);padding:12px 14px;font-size:16px}
+.link{background:none;border:0;padding:0;color:var(--soft);cursor:pointer;font-size:13px;letter-spacing:.03em}
+.link:hover{color:var(--car)}
+input,textarea,select{width:100%;background:#fff;border:1px solid var(--line);padding:13px 16px;font-size:16px;font-weight:300;transition:border-color .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--car)}
 textarea{min-height:120px;resize:vertical;line-height:1.6}
-label{display:block;font-size:13px;color:var(--soft);margin:16px 0 6px;letter-spacing:.03em}
-.lbl{display:block;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--car);margin-bottom:12px}
-.msg{font-size:14px;color:var(--soft);min-height:1.4em;margin-top:12px}
+label{display:block;font-size:12px;color:var(--soft);margin:18px 0 7px;letter-spacing:.06em}
+.msg{font-size:14px;color:var(--soft);min-height:1.4em;margin-top:14px}
 .msg.err{color:#9b2c1a}
-.hidden{display:none!important}
-
-/* login */
-.login{min-height:100vh;display:grid;place-items:center;padding:24px}
-.login .box{width:100%;max-width:400px}
-.login img{height:32px;margin-bottom:48px}
-.login h1{font-size:32px;line-height:1.15;letter-spacing:.02em;margin-bottom:8px}
-.login p.sub{color:var(--soft);margin-bottom:24px}
-.login .btn{width:100%;margin-top:24px}
-
-/* topo */
-.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
-.top .in{max-width:1180px;margin:0 auto;padding:16px max(5vw,20px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.top img{height:28px}
-.top .sp{flex:1}
-.top select{width:auto;padding:8px 12px;font-size:15px}
-.top .who{font-size:13px;color:var(--soft)}
-
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
-.cover{padding:clamp(40px,6vw,80px) 0 clamp(32px,4vw,48px);border-bottom:1px solid var(--line)}
-.cover h1{font-size:clamp(34px,4.6vw,52px);line-height:1.08;letter-spacing:.02em}
-.cover h1 span{display:block;color:var(--car)}
-.cover .m{margin-top:24px;max-width:58ch;color:var(--soft);white-space:pre-line}
-.cover .ok{margin-top:20px;padding-top:14px;border-top:1px solid var(--car);font-weight:400;max-width:58ch}
-.cover .sig{margin-top:24px;font-size:13px;color:var(--soft)}
-.summary{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:14px;color:var(--soft)}
-.adminbar{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-
-/* posts */
-.post{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(40px,6vw,64px) 0;border-bottom:1px solid var(--line)}
-.head{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
-.head b{display:block;font-weight:300;font-size:clamp(44px,6vw,60px);line-height:1}
-.head .d{display:block;margin-top:8px;color:var(--soft)}
-.tg{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.tarja{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:9px 24px;min-width:150px;text-align:center;color:var(--paper)}
-.t-Estático{background:var(--car)}.t-Reels{background:var(--ink)}.t-Carrossel{background:#c4a29a;color:var(--ink)}.t-Stories{background:#6f564b}
-.emp{font-size:13px;color:var(--soft);letter-spacing:.06em}
-.st{font-size:12px;letter-spacing:.08em;padding:4px 10px;border:1px solid var(--line);background:var(--paper)}
-.st.aprovado{border-color:var(--ok);color:var(--ok)}.st.ajustes{border-color:var(--warn);color:var(--warn)}
-.media img,.media video{display:block;width:100%;border:1px solid var(--line);background:#e9e2db}
-.media video{aspect-ratio:9/16;object-fit:cover}
-.car{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.car>*{flex:none;width:86%;scroll-snap-align:start}
-.hint{font-size:13px;color:var(--soft);margin-top:10px}
-.ph{aspect-ratio:4/5;border:1px dashed var(--car);background:var(--paper);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;color:var(--soft)}
-.ph b{display:block;color:var(--ink);font-weight:400;font-size:19px;margin-bottom:8px}
-.hook{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--car);padding:24px 28px;margin-bottom:28px}
-.hook h3{font-weight:400;font-size:20px;line-height:1.35;margin-bottom:12px}
-.hook p{color:var(--soft);font-size:15.5px;line-height:1.7}
-.leg{background:var(--paper);border:1px solid var(--line);padding:24px 28px;white-space:pre-line;font-size:15.5px;line-height:1.7}
-.leg .ht{color:var(--car)}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.coms{margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
-.com{padding:12px 0;border-bottom:1px solid var(--line)}
-.com .a{font-size:13px;color:var(--soft)}
-.com .a b{color:var(--ink);font-weight:500}
-.com .t{white-space:pre-line;margin-top:4px}
-.com .del{float:right}
-.newcom{margin-top:14px}
-.newcom textarea{min-height:80px}
-.empty{padding:64px 0;color:var(--soft)}
-
-/* modal */
-dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(720px,94vw);max-height:92vh}
-dialog::backdrop{background:rgba(62,15,0,.35)}
-dialog form{padding:28px clamp(20px,4vw,40px) 32px}
-dialog h2{font-size:26px;margin-bottom:8px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-.mlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.mi{position:relative;width:96px}
-.mi img,.mi video{width:96px;height:120px;object-fit:cover;display:block;border:1px solid var(--line)}
-.mi .x{position:absolute;top:4px;right:4px;background:var(--paper);border:1px solid var(--line);width:28px;height:28px;cursor:pointer;line-height:1}
-.mi .o{display:flex;gap:4px;margin-top:4px}
-.mi .o button{flex:1;border:1px solid var(--line);background:var(--paper);cursor:pointer;height:28px}
-.dact{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;justify-content:flex-end}
-.foot{max-width:1180px;margin:0 auto;padding:24px max(5vw,20px) 56px;color:var(--soft);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-@media(max-width:760px){.post{grid-template-columns:1fr}.media{max-width:380px}.row2{grid-template-columns:1fr}.tg{align-items:flex-start}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.logo-w{filter:brightness(0) invert(.92) sepia(.15)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<!-- LOGIN -->
+<!-- ============ LOGIN ============ -->
+<style>
+.login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.lg-art{background:var(--ink);color:var(--paper);padding:clamp(32px,5vw,72px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.lg-art img{height:30px;width:auto;align-self:flex-start;position:relative}
+.lg-art h1{font-size:clamp(40px,5.4vw,76px);font-weight:200;line-height:1.02;letter-spacing:.01em;position:relative}
+.lg-art h1 em{font-style:normal;color:var(--rose)}
+.lg-art p{max-width:36ch;color:rgba(250,247,244,.66);margin-top:24px;position:relative}
+.lg-art .lgfoot{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(250,247,244,.5);position:relative}
+.stripes{position:absolute;right:0;top:0;bottom:0;width:120px;background:repeating-linear-gradient(90deg,rgba(250,247,244,.07) 0 12px,transparent 12px 24px)}
+.lg-form{display:grid;place-items:center;padding:32px}
+.lg-form .box{width:100%;max-width:380px}
+.lg-form h2{font-size:30px;line-height:1.15;margin:14px 0 6px}
+.lg-form .sub{color:var(--soft)}
+.lg-form .btn{width:100%;margin-top:28px;height:50px}
+.lg-form .alt{margin-top:18px;text-align:center}
+@media(max-width:820px){.login{grid-template-columns:1fr}.lg-art{min-height:300px}.stripes{width:60px}}
+</style>
 <section class="login hidden" id="vLogin">
-  <div class="box">
-    <img src="logo.png" alt="Ávira">
-    <h1 id="lgTitle">Calendário do feed</h1>
+  <div class="lg-art">
+    <div class="stripes"></div>
+    <img src="logo.png" alt="Ávira" class="logo-w">
+    <div>
+      <h1>Calendário<br>do <em>feed</em></h1>
+      <p>Cada post, com a peça, a legenda e a estratégia por trás dele. Para acompanhar, comentar e aprovar.</p>
+    </div>
+    <span class="lgfoot">Ávira Incorporadora · Marketing</span>
+  </div>
+  <div class="lg-form"><div class="box">
+    <span class="cap" id="lgCap">Acesso restrito</span>
+    <h2 id="lgTitle">Bem-vinda de volta</h2>
     <p class="sub" id="lgSub">Entre com o seu e-mail e senha.</p>
     <form id="fLogin">
       <div id="lgEmailWrap"><label for="lgEmail">E-mail</label><input id="lgEmail" type="email" autocomplete="username" required></div>
-      <div id="lgPassWrap"><label for="lgPass" id="lgPassLbl">Senha</label><input id="lgPass" type="password" autocomplete="current-password" required></div>
+      <div><label for="lgPass" id="lgPassLbl">Senha</label><input id="lgPass" type="password" autocomplete="current-password" required></div>
       <button class="btn solid" type="submit" id="lgBtn">Entrar</button>
       <p class="msg" id="lgMsg" aria-live="polite"></p>
-      <button class="link" type="button" id="lgForgot">Esqueci a senha</button>
+      <p class="alt"><button class="link" type="button" id="lgForgot">Esqueci a senha</button></p>
     </form>
-  </div>
+  </div></div>
 </section>
 
-<!-- APP -->
+<!-- ============ APP ============ -->
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(239,233,227,.88);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1240px;margin:0 auto;padding:14px max(4vw,20px);display:flex;align-items:center;gap:20px}
+.top .lg{height:26px}
+.months{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.months::-webkit-scrollbar{display:none}
+.months button{flex:none;background:none;border:0;padding:8px 14px;font-size:13px;letter-spacing:.04em;color:var(--soft);cursor:pointer;border-bottom:1px solid transparent}
+.months button[aria-current=true]{color:var(--ink);border-bottom-color:var(--car)}
+.user{position:relative}
+.user>button{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:4px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:13px;font-weight:400;flex:none}
+.user .nm{font-size:13px;color:var(--soft)}
+.menu{position:absolute;right:0;top:calc(100% + 8px);background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);min-width:190px;padding:6px}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 14px;font-size:14px;cursor:pointer}
+.menu button:hover{background:var(--bg)}
+.menu .r{font-size:11px;color:var(--mute);padding:8px 14px 4px;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:640px){.user .nm{display:none}}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,20px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;padding:clamp(44px,7vw,96px) 0 clamp(32px,4vw,48px)}
+.hero h1{font-size:clamp(56px,9vw,124px);font-weight:200;line-height:.92;letter-spacing:-.01em}
+.hero h1 small{display:block;font-size:clamp(20px,2.2vw,28px);font-weight:300;letter-spacing:.02em;color:var(--car);margin-top:18px}
+.hero .note{background:var(--card);border:1px solid var(--line);padding:28px 30px;box-shadow:var(--sh)}
+.hero .note p{white-space:pre-line;color:var(--soft);font-size:15.5px;line-height:1.7;margin-top:12px}
+.hero .note .sig{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:13px;color:var(--ink)}
+.hero .note .sig .av{width:28px;height:28px;font-size:11px;background:var(--car)}
+.ok{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;color:var(--ok);letter-spacing:.03em}
+.ok::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;align-items:start}}
+
+.overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,3vw,40px);padding:28px 0 clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+.prog .n{display:flex;gap:28px;flex-wrap:wrap;margin-top:14px}
+.prog .n div b{display:block;font-size:40px;font-weight:200;line-height:1}
+.prog .n div span{font-size:12px;color:var(--soft);letter-spacing:.06em}
+.bar{height:3px;background:var(--line);margin-top:24px;display:flex}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:12px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:-1px}
+.l-est::before{background:var(--car)}.l-reel::before{background:var(--ink)}.l-car::before{background:var(--rose)}.l-sto::before{background:var(--mute)}
+.mcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px}
+.mcal .h{font-size:11px;color:var(--mute);text-align:center;letter-spacing:.08em;padding-bottom:4px}
+.mcal .d{aspect-ratio:1.7;display:flex;flex-direction:column;justify-content:space-between;padding:6px 8px;font-size:13px;color:var(--mute);border:1px solid transparent;background:transparent;text-align:left}
+.mcal .d.on{background:var(--card);color:var(--ink);border-color:var(--line);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.mcal .d.on:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.mcal .d i{display:block;height:3px;width:100%}
+.mcal .d.aprovado::after{content:"✓";font-size:10px;color:var(--ok);position:absolute}
+@media(max-width:860px){.overview{grid-template-columns:1fr}}
+
+/* posts */
+.post{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);margin-bottom:40px;scroll-margin-top:90px}
+.ph-top{display:flex;align-items:center;gap:22px;padding:22px clamp(20px,3vw,36px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dt{display:flex;align-items:baseline;gap:14px}
+.dt b{font-size:46px;font-weight:200;line-height:1}
+.dt span{font-size:13px;color:var(--soft);letter-spacing:.04em}
+.ph-top .sp{flex:1}
+.chip{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:8px 16px;color:#fff}
+.c-Estático{background:var(--car)}.c-Reels{background:var(--ink)}.c-Carrossel{background:var(--rose);color:var(--ink)}.c-Stories{background:var(--mute)}
+.emp{font-size:13px;color:var(--soft);letter-spacing:.06em}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.06em;color:var(--soft)}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.st.aprovado{color:var(--ok)}.st.aprovado::before{background:var(--ok)}
+.st.ajustes{color:var(--warn)}.st.ajustes::before{background:var(--warn)}
+.pbody{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(22px,3vw,40px) clamp(20px,3vw,36px)}
+.media img,.media video{display:block;width:100%;background:#e7ded5;box-shadow:0 18px 40px -20px rgba(62,15,0,.35)}
+.media video{aspect-ratio:9/16;object-fit:cover}
+.car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.car>*{flex:none;width:88%;scroll-snap-align:start}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--car)}
+.hint{font-size:12px;color:var(--mute);margin-top:10px;text-align:center;letter-spacing:.04em}
+.ph{aspect-ratio:4/5;background:linear-gradient(160deg,var(--paper),#efe6dd);border:1px dashed var(--mute);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;color:var(--soft);font-size:14px}
+.ph b{display:block;color:var(--ink);font-weight:300;font-size:22px;margin:8px 0 6px}
+.hook{border-left:2px solid var(--car);padding:2px 0 2px 22px;margin-bottom:32px}
+.hook h3{font-size:22px;font-weight:300;line-height:1.35;margin:10px 0 12px;text-wrap:balance}
+.hook p{color:var(--soft);font-size:15px;line-height:1.75}
+.leg{margin-top:10px;background:var(--paper);padding:24px 26px;white-space:pre-line;font-size:15px;line-height:1.75;border:1px solid var(--line)}
+.leg .ht{color:var(--car)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:18px clamp(20px,3vw,36px);border-top:1px solid var(--line);background:var(--paper)}
+.acts .sp{flex:1}
+.coms{padding:22px clamp(20px,3vw,36px) 28px;border-top:1px solid var(--line)}
+.com{display:flex;gap:12px;margin-top:16px}
+.com .av{width:32px;height:32px;font-size:12px}
+.com .bb{background:var(--paper);border:1px solid var(--line);padding:12px 16px;flex:1}
+.com .a{font-size:12px;color:var(--mute)}
+.com .a b{color:var(--ink);font-weight:500;margin-right:6px}
+.com .t{white-space:pre-line;margin-top:4px;font-size:15px}
+.com .del{float:right;font-size:12px}
+.newcom{display:flex;gap:12px;margin-top:18px;align-items:flex-start}
+.newcom .f{flex:1}
+.newcom textarea{min-height:52px;height:52px;padding:14px 16px;font-size:15px;transition:height .2s}
+.newcom textarea:focus{height:100px}
+.newcom .btn{margin-top:10px;height:38px;font-size:12px}
+.empty{padding:96px 0;text-align:center;color:var(--soft)}
+.empty h2{font-size:28px;color:var(--ink);margin-bottom:8px}
+@media(max-width:820px){.pbody{grid-template-columns:1fr}.media{max-width:420px}}
+
+/* dialogs */
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(760px,94vw);max-height:92vh;box-shadow:0 30px 80px -20px rgba(62,15,0,.45)}
+dialog::backdrop{background:rgba(40,10,0,.45);backdrop-filter:blur(2px)}
+dialog form{padding:32px clamp(20px,4vw,44px) 34px}
+dialog h2{font-size:28px;font-weight:200;margin:8px 0 4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.drop{margin-top:4px;border:1px dashed var(--mute);background:#fff;padding:22px;text-align:center;color:var(--soft);font-size:14px;cursor:pointer;display:block}
+.drop:hover,.drop.over{border-color:var(--car);color:var(--car)}
+.drop input{display:none}
+.mlist{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.mi{position:relative;width:100px}
+.mi img,.mi video{width:100px;height:125px;object-fit:cover;display:block;border:1px solid var(--line)}
+.mi .x{position:absolute;top:5px;right:5px;background:var(--paper);border:0;width:26px;height:26px;cursor:pointer;line-height:1;box-shadow:var(--sh)}
+.mi .o{display:flex;gap:4px;margin-top:4px}
+.mi .o button{flex:1;border:1px solid var(--line);background:#fff;cursor:pointer;height:26px}
+.mi .n{position:absolute;left:5px;top:5px;background:var(--ink);color:#fff;font-size:11px;width:20px;height:20px;display:grid;place-items:center}
+.dact{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;align-items:center}
+.dact .sp{flex:1}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:13px 22px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.foot{max-width:1240px;margin:0 auto;padding:28px max(4vw,20px) 56px;color:var(--soft);font-size:12px;letter-spacing:.06em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line)}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
 <div id="vApp" class="hidden">
   <header class="top"><div class="in">
-    <img src="logo.png" alt="Ávira">
-    <span class="sp"></span>
-    <select id="selMes" aria-label="Escolher o mês"></select>
-    <span class="who" id="who"></span>
-    <button class="link" type="button" id="btnSenha">Trocar senha</button>
-    <button class="link" type="button" id="btnSair">Sair</button>
+    <img class="lg" src="logo.png" alt="Ávira">
+    <nav class="months" id="months" aria-label="Meses"></nav>
+    <div class="user">
+      <button type="button" id="userBtn" aria-haspopup="true" aria-expanded="false"><span class="nm" id="who"></span><span class="av" id="av"></span></button>
+      <div class="menu hidden" id="menu">
+        <div class="r" id="role"></div>
+        <button type="button" id="btnSenha">Trocar senha</button>
+        <button type="button" id="btnSair">Sair</button>
+      </div>
+    </div>
   </div></header>
   <main class="wrap" id="main"></main>
   <footer class="foot"><span>Nathalia - Marketing</span><span>Ávira Incorporadora</span></footer>
 </div>
+<div class="toast" id="toast" role="status"></div>
 
-<!-- calendário -->
 <dialog id="dCal"><form method="dialog" id="fCal">
+  <span class="cap">Calendário</span>
   <h2 id="dCalT">Novo calendário</h2>
   <div class="row2">
     <div><label for="cMes">Mês</label><input id="cMes" type="month" required></div>
@@ -149,11 +231,11 @@ dialog h2{font-size:26px;margin-bottom:8px}
   </div>
   <label for="cMsg">Mensagem de abertura</label><textarea id="cMsg"></textarea>
   <p class="msg" id="cMsgE"></p>
-  <div class="dact"><button class="btn" type="button" data-close>Cancelar</button><button class="btn solid" type="submit">Salvar</button></div>
+  <div class="dact"><span class="sp"></span><button class="btn ghost" type="button" data-close>Cancelar</button><button class="btn solid" type="submit">Salvar</button></div>
 </form></dialog>
 
-<!-- post -->
 <dialog id="dPost"><form method="dialog" id="fPost">
+  <span class="cap">Post</span>
   <h2 id="dPostT">Novo post</h2>
   <div class="row2">
     <div><label for="pData">Data</label><input id="pData" type="date" required></div>
@@ -161,16 +243,16 @@ dialog h2{font-size:26px;margin-bottom:8px}
     <div><label for="pFmt">Formato</label><select id="pFmt"><option>Estático</option><option>Reels</option><option>Carrossel</option><option>Stories</option></select></div>
     <div><label for="pEmp">Empreendimento</label><input id="pEmp" list="emps" placeholder="Maia63, Ouse, Institucional…"><datalist id="emps"><option>Maia63</option><option>Ouse</option><option>Institucional</option></datalist></div>
   </div>
-  <label for="pGt">Gancho de marketing (título)</label><input id="pGt">
-  <label for="pGp">Gancho de marketing (explicação)</label><textarea id="pGp"></textarea>
-  <label for="pLeg">Legenda</label><textarea id="pLeg" style="min-height:180px"></textarea>
-  <label for="pTags">Hashtags</label><input id="pTags">
-  <label>Imagens ou vídeo (na ordem dos slides)</label>
-  <input id="pFiles" type="file" accept="image/*,video/*" multiple>
+  <label>Peça (imagens ou vídeo, na ordem dos slides)</label>
+  <label class="drop" id="drop">Clique para escolher os arquivos ou arraste aqui<input id="pFiles" type="file" accept="image/*,video/*" multiple></label>
   <div class="mlist" id="pMlist"></div>
-  <label for="pObs">Texto no lugar da peça (quando ainda não tem arquivo)</label><input id="pObs" placeholder="Ex.: Vídeo de Natal — gravado com a equipe">
+  <label for="pObs">Texto no lugar da peça, quando ainda não tem arquivo</label><input id="pObs" placeholder="Ex.: Vídeo de Natal — gravado com a equipe">
+  <label for="pGt">Gancho de marketing · título</label><input id="pGt">
+  <label for="pGp">Gancho de marketing · explicação</label><textarea id="pGp"></textarea>
+  <label for="pLeg">Legenda</label><textarea id="pLeg" style="min-height:200px"></textarea>
+  <label for="pTags">Hashtags</label><input id="pTags">
   <p class="msg" id="pMsg" aria-live="polite"></p>
-  <div class="dact"><button class="btn" type="button" id="pDel">Excluir post</button><span style="flex:1"></span><button class="btn" type="button" data-close>Cancelar</button><button class="btn solid" type="submit" id="pSave">Salvar</button></div>
+  <div class="dact"><button class="link" type="button" id="pDel">Excluir post</button><span class="sp"></span><button class="btn ghost" type="button" data-close>Cancelar</button><button class="btn solid" type="submit" id="pSave">Salvar</button></div>
 </form></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -182,17 +264,22 @@ const sb=supabase.createClient(SB_URL,SB_KEY);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DIAS=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
-const ST={pendente:'Aguardando aprovação',aprovado:'Aprovado',ajustes:'Pedido de ajuste'};
-let me=null, cals=[], cal=null, posts=[], coms={}, urls={};
-let recovery=false;
-if(/type=(invite|recovery)/.test(location.hash))recovery=true;
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const ST={pendente:'Aguardando aprovação',aprovado:'Aprovado',ajustes:'Ajuste pedido'};
+const COR={'Estático':'#955B1F','Reels':'#3E0F00','Carrossel':'#DAC6C6','Stories':'#a8968c'};
+let me=null,cals=[],cal=null,posts=[],coms={},urls={};
+let recovery=/type=(invite|recovery)/.test(location.hash);
+const ini=n=>String(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function confirmSafe(t){try{return confirm(t)}catch(_){return true}}
 
 /* ---------- login ---------- */
 function showLogin(mode){
   $('vApp').classList.add('hidden');$('vLogin').classList.remove('hidden');
   const rec=mode==='recovery';
   $('lgEmailWrap').classList.toggle('hidden',rec);$('lgEmail').required=!rec;
-  $('lgTitle').textContent=rec?'Crie a sua senha':'Calendário do feed';
+  $('lgCap').textContent=rec?'Senha':'Acesso restrito';
+  $('lgTitle').textContent=rec?'Crie a sua senha':'Bem-vinda de volta';
   $('lgSub').textContent=rec?'Digite a nova senha que você vai usar para entrar.':'Entre com o seu e-mail e senha.';
   $('lgPassLbl').textContent=rec?'Nova senha (mínimo 8 caracteres)':'Senha';
   $('lgPass').autocomplete=rec?'new-password':'current-password';
@@ -204,8 +291,8 @@ $('fLogin').addEventListener('submit',async e=>{
   if(recovery){
     if($('lgPass').value.length<8){m.className='msg err';m.textContent='Use pelo menos 8 caracteres.';return}
     const {error}=await sb.auth.updateUser({password:$('lgPass').value});
-    if(error){m.className='msg err';m.textContent='Não foi possível salvar a senha. Peça um novo link.';return}
-    recovery=false;history.replaceState(null,'',location.pathname);m.textContent='';start();return;
+    if(error){m.className='msg err';m.textContent='Não foi possível salvar a senha. Tente de novo.';return}
+    recovery=false;$('lgPass').value='';history.replaceState(null,'',location.pathname);m.textContent='';toast('Senha atualizada');start();return;
   }
   const {error}=await sb.auth.signInWithPassword({email:$('lgEmail').value.trim(),password:$('lgPass').value});
   if(error){m.className='msg err';m.textContent='E-mail ou senha incorretos.';return}
@@ -217,33 +304,37 @@ $('lgForgot').addEventListener('click',async()=>{
   await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
   m.className='msg';m.textContent='Se esse e-mail tiver acesso, chegou um link para criar uma nova senha.';
 });
+$('userBtn').addEventListener('click',e=>{e.stopPropagation();const h=$('menu').classList.toggle('hidden');$('userBtn').setAttribute('aria-expanded',String(!h))});
+document.addEventListener('click',()=>{$('menu').classList.add('hidden');$('userBtn').setAttribute('aria-expanded','false')});
 $('btnSair').addEventListener('click',async()=>{await sb.auth.signOut();me=null;showLogin()});
 $('btnSenha').addEventListener('click',()=>{recovery=true;showLogin('recovery');$('lgSub').textContent='Digite a nova senha.'});
 sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){recovery=true;showLogin('recovery')}});
 
-/* ---------- app ---------- */
+/* ---------- dados ---------- */
 async function start(){
   const {data:{session}}=await sb.auth.getSession();
   if(!session){showLogin();return}
   if(recovery){showLogin('recovery');return}
   const {data:p}=await sb.from('perfis').select('id,nome,papel').eq('id',session.user.id).maybeSingle();
   if(!p){await sb.auth.signOut();showLogin();$('lgMsg').className='msg err';$('lgMsg').textContent='Esse usuário não tem acesso ao calendário.';return}
-  me=p;$('who').textContent=p.nome;
+  me=p;$('who').textContent=p.nome;$('av').textContent=ini(p.nome);$('role').textContent=p.papel==='admin'?'Administradora':'Aprovação';
   $('vLogin').classList.add('hidden');$('vApp').classList.remove('hidden');
   await loadCals();
 }
 async function loadCals(sel){
   const {data}=await sb.from('calendarios').select('*').order('mes',{ascending:false});
   cals=data||[];
-  const s=$('selMes');s.innerHTML=cals.map(c=>`<option value="${c.id}">${esc(c.titulo)}</option>`).join('');
-  s.classList.toggle('hidden',!cals.length);
-  const want=sel||(location.hash.slice(1)&&cals.find(c=>c.mes.slice(0,7)===location.hash.slice(1))?.id)||cals[0]?.id;
-  if(want){s.value=want;await openCal(want)}else{cal=null;render()}
+  const h=location.hash.slice(1);
+  const want=sel||cals.find(c=>c.mes.slice(0,7)===h)?.id||cals[0]?.id;
+  if(want)await openCal(want);else{cal=null;drawMonths();render()}
 }
-$('selMes').addEventListener('change',e=>openCal(e.target.value));
+function drawMonths(){
+  $('months').innerHTML=cals.map(c=>{const [y,m]=c.mes.split('-');return `<button type="button" data-id="${c.id}" aria-current="${cal&&cal.id===c.id}">${MESES[+m-1]} ${y}</button>`}).join('');
+}
+$('months').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openCal(b.dataset.id)});
 async function openCal(id){
   cal=cals.find(c=>c.id===id);if(!cal)return;
-  history.replaceState(null,'','#'+cal.mes.slice(0,7));
+  history.replaceState(null,'','#'+cal.mes.slice(0,7));drawMonths();
   const {data}=await sb.from('posts').select('*').eq('calendario_id',id).order('data').order('hora');
   posts=data||[];
   const ids=posts.map(p=>p.id);coms={};
@@ -252,93 +343,129 @@ async function openCal(id){
   if(paths.length){const {data:u}=await sb.storage.from('midias').createSignedUrls(paths,60*60*6);(u||[]).forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl})}
   render();
 }
-function fmtDate(d){const [y,m,dd]=d.split('-').map(Number);const dt=new Date(y,m-1,dd);return {dm:`${String(dd).padStart(2,'0')}/${String(m).padStart(2,'0')}`,dw:DIAS[dt.getDay()]}}
+
+/* ---------- render ---------- */
+function pd(d){const [y,m,dd]=d.split('-').map(Number);return {y,m,dd,dw:DIAS[new Date(y,m-1,dd).getDay()]}}
 function mediaHtml(p){
   const ms=p.midias||[];
-  if(!ms.length)return `<div class="ph"><b>${esc(p.observacao_midia?p.observacao_midia.split(' — ')[0]:'Peça em produção')}</b>${esc(p.observacao_midia.split(' — ').slice(1).join(' — '))}</div>`;
+  if(!ms.length){const [t,...r]=(p.observacao_midia||'').split(' — ');return `<div class="ph"><span class="cap">Peça</span><b>${esc(t||'Em produção')}</b>${esc(r.join(' — '))}</div>`}
   const one=m=>m.tipo==='video'?`<video src="${esc(urls[m.path]||'')}" controls playsinline preload="metadata"></video>`:`<img src="${esc(urls[m.path]||'')}" alt="" loading="lazy">`;
-  if(ms.length===1)return one(ms[0])+(ms[0].tipo==='video'?'<p class="hint">Vídeo completo. Dê o play para assistir.</p>':'');
-  return `<div class="car">${ms.map(one).join('')}</div><p class="hint">Deslize para ver os ${ms.length} slides.</p>`;
+  if(ms.length===1)return one(ms[0])+(ms[0].tipo==='video'?'<p class="hint">Vídeo completo · dê o play</p>':'');
+  return `<div class="car" data-car>${ms.map(one).join('')}</div><div class="dots">${ms.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><p class="hint">Deslize para ver os ${ms.length} slides</p>`;
+}
+function monthGrid(){
+  const [y,m]=cal.mes.split('-').map(Number);const first=new Date(y,m-1,1).getDay();const n=new Date(y,m,0).getDate();
+  const by={};posts.forEach(p=>{const d=pd(p.data);if(d.m===m)(by[d.dd]??=[]).push(p)});
+  let h=['D','S','T','Q','Q','S','S'].map(x=>`<span class="h">${x}</span>`).join('');
+  for(let i=0;i<first;i++)h+='<span></span>';
+  for(let d=1;d<=n;d++){const ps=by[d];
+    h+=ps?`<button type="button" class="d on" data-go="${ps[0].id}" title="${esc(ps.map(p=>p.formato+' · '+p.empreendimento).join(', '))}"><span>${d}${ps.every(p=>p.status==='aprovado')?' <span style="color:var(--ok)">✓</span>':''}</span><i style="background:${COR[ps[0].formato]||'#999'}"></i></button>`:`<span class="d">${d}</span>`}
+  return h;
 }
 function render(){
   const M=$('main');const adm=me?.papel==='admin';
-  if(!cal){M.innerHTML=`<div class="empty">Ainda não há calendários.${adm?'<div class="adminbar"><button class="btn solid" data-a="newcal">Novo calendário</button></div>':''}</div>`;return}
-  const n=posts.length,ap=posts.filter(p=>p.status==='aprovado').length,aj=posts.filter(p=>p.status==='ajustes').length;
-  M.innerHTML=`<section class="cover">
-   <h1>Calendário do feed<span>${esc(cal.titulo)}</span></h1>
-   ${cal.mensagem?`<p class="m">${esc(cal.mensagem)}</p>`:''}
-   <p class="ok">Todas as publicações já estão programadas.</p>
-   <p class="sig">Nathalia - Marketing</p>
-   <div class="summary"><span>${n} publicações</span><span>${ap} aprovadas</span><span>${aj} com pedido de ajuste</span></div>
-   ${adm?`<div class="adminbar"><button class="btn solid" data-a="newpost">Novo post</button><button class="btn" data-a="editcal">Editar calendário</button><button class="btn" data-a="newcal">Novo calendário</button></div>`:''}
-  </section>`+(n?posts.map(p=>{const f=fmtDate(p.data);const cs=coms[p.id]||[];return `<article class="post" id="p-${p.id}">
-   <div class="head"><div><b>${f.dm}</b><span class="d">${f.dw}${p.hora?' · '+esc(p.hora):''}</span></div>
-    <div class="tg"><span class="tarja t-${esc(p.formato)}">${esc(p.formato)}</span><span class="emp">${esc(p.empreendimento)}</span><span class="st ${esc(p.status)}">${ST[p.status]||''}</span></div></div>
-   <div class="media">${mediaHtml(p)}</div>
-   <div>
-    <div class="hook"><span class="lbl">Gancho de marketing</span><h3>${esc(p.gancho_titulo)}</h3><p>${esc(p.gancho_texto)}</p></div>
-    <span class="lbl">Legenda</span><div class="leg">${esc(p.legenda)}${p.hashtags?`\n\n<span class="ht">${esc(p.hashtags)}</span>`:''}</div>
-    <div class="acts">
-     <button class="btn small" data-a="st" data-v="aprovado" data-id="${p.id}">${p.status==='aprovado'?'Aprovado ✓':'Aprovar'}</button>
-     <button class="btn small" data-a="st" data-v="ajustes" data-id="${p.id}">Pedir ajuste</button>
+  if(!cal){M.innerHTML=`<div class="empty"><h2>Nenhum calendário ainda</h2><p>Os calendários do feed vão aparecer aqui.</p>${adm?'<p style="margin-top:24px"><button class="btn solid" data-a="newcal">Criar o primeiro calendário</button></p>':''}</div>`;return}
+  const [y,m]=cal.mes.split('-').map(Number);
+  const n=posts.length,ap=posts.filter(p=>p.status==='aprovado').length,aj=posts.filter(p=>p.status==='ajustes').length,pe=n-ap-aj;
+  const pct=x=>n?(x/n*100):0;
+  M.innerHTML=`
+  <section class="hero">
+    <div><span class="cap">Calendário do feed</span><h1>${MESES[m-1]}<small>de ${y} · ${n} publicações</small></h1></div>
+    <div class="note"><span class="cap">Mensagem</span><p>${esc(cal.mensagem||'')}</p>
+      <div class="sig"><span class="av">N</span>Nathalia - Marketing</div>
+      <div class="ok">Todas as publicações já estão programadas</div></div>
+  </section>
+  <section class="overview">
+    <div class="prog"><span class="cap">Aprovação</span>
+      <div class="n"><div><b>${ap}</b><span>aprovados</span></div><div><b>${aj}</b><span>com ajuste</span></div><div><b>${pe}</b><span>aguardando</span></div></div>
+      <div class="bar"><i style="width:${pct(ap)}%;background:var(--ok)"></i><i style="width:${pct(aj)}%;background:var(--warn)"></i></div>
+      <div class="legend"><span class="l-est">Estático</span><span class="l-reel">Reels</span><span class="l-car">Carrossel</span><span class="l-sto">Stories</span></div>
+      ${adm?`<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px"><button class="btn solid" data-a="newpost">+ Novo post</button><button class="btn ghost" data-a="editcal">Editar mensagem</button><button class="btn ghost" data-a="newcal">Novo mês</button></div>`:''}
+    </div>
+    <div><span class="cap">O mês</span><div class="mcal">${monthGrid()}</div></div>
+  </section>
+  ${n?posts.map(postHtml).join(''):`<div class="empty"><h2>Nenhum post neste mês</h2>${adm?'<p style="margin-top:20px"><button class="btn solid" data-a="newpost">+ Novo post</button></p>':''}</div>`}`;
+  M.querySelectorAll('[data-car]').forEach(c=>c.addEventListener('scroll',()=>{const i=Math.round(c.scrollLeft/(c.firstElementChild.offsetWidth+10));c.nextElementSibling.querySelectorAll('i').forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true}));
+}
+function postHtml(p){
+  const f=pd(p.data);const cs=coms[p.id]||[];const adm=me.papel==='admin';
+  return `<article class="post" id="p-${p.id}">
+   <div class="ph-top">
+     <div class="dt"><b>${String(f.dd).padStart(2,'0')}/${String(f.m).padStart(2,'0')}</b><span>${f.dw}${p.hora?' · '+esc(p.hora):''}</span></div>
+     <span class="sp"></span>
+     <span class="emp">${esc(p.empreendimento)}</span>
+     <span class="chip c-${esc(p.formato)}">${esc(p.formato)}</span>
+   </div>
+   <div class="pbody">
+     <div class="media">${mediaHtml(p)}</div>
+     <div>
+       <div class="hook"><span class="cap">Gancho de marketing</span><h3>${esc(p.gancho_titulo)}</h3><p>${esc(p.gancho_texto)}</p></div>
+       <span class="cap">Legenda</span>
+       <div class="leg">${esc(p.legenda)}${p.hashtags?`\n\n<span class="ht">${esc(p.hashtags)}</span>`:''}</div>
+     </div>
+   </div>
+   <div class="acts">
+     <span class="st ${esc(p.status)}">${ST[p.status]||''}</span><span class="sp"></span>
+     ${p.status!=='aprovado'?`<button class="btn car" data-a="st" data-v="aprovado" data-id="${p.id}">Aprovar</button>`:''}
+     ${p.status!=='ajustes'?`<button class="btn ghost" data-a="st" data-v="ajustes" data-id="${p.id}">Pedir ajuste</button>`:''}
      ${p.status!=='pendente'?`<button class="link" data-a="st" data-v="pendente" data-id="${p.id}">Desfazer</button>`:''}
-     ${adm?`<span style="flex:1"></span><button class="btn small" data-a="editpost" data-id="${p.id}">Editar</button>`:''}
-    </div>
-    <div class="coms"><span class="lbl">Comentários${cs.length?' ('+cs.length+')':''}</span>
-     ${cs.map(c=>`<div class="com">${(c.autor===me.id||adm)?`<button class="link del" data-a="delcom" data-id="${c.id}">apagar</button>`:''}<div class="a"><b>${esc(c.autor_nome)}</b> · ${new Date(c.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</div><div class="t">${esc(c.texto)}</div></div>`).join('')}
-     <div class="newcom"><textarea aria-label="Escrever comentário" placeholder="Escreva um comentário sobre este post…" id="nc-${p.id}"></textarea><div class="acts"><button class="btn small solid" data-a="com" data-id="${p.id}">Comentar</button></div></div>
-    </div>
-   </div></article>`}).join(''):`<div class="empty">Nenhum post neste calendário ainda.</div>`);
+     ${adm?`<button class="btn ghost" data-a="editpost" data-id="${p.id}">Editar</button>`:''}
+   </div>
+   <div class="coms"><span class="cap">Comentários${cs.length?' · '+cs.length:''}</span>
+     ${cs.map(c=>`<div class="com"><span class="av" style="background:${c.autor===me.id?'var(--car)':'var(--ink)'}">${esc(ini(c.autor_nome))}</span><div class="bb">${(c.autor===me.id||adm)?`<button class="link del" data-a="delcom" data-id="${c.id}">apagar</button>`:''}<div class="a"><b>${esc(c.autor_nome)}</b>${new Date(c.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</div><div class="t">${esc(c.texto)}</div></div></div>`).join('')}
+     <div class="newcom"><span class="av" style="background:var(--car)">${esc(ini(me.nome))}</span><div class="f"><textarea aria-label="Escrever comentário" placeholder="Escreva um comentário sobre este post…" id="nc-${p.id}"></textarea><button class="btn solid" data-a="com" data-id="${p.id}">Comentar</button></div></div>
+   </div></article>`;
 }
 
 /* ---------- ações ---------- */
 $('main').addEventListener('click',async e=>{
+  const g=e.target.closest('[data-go]');if(g){$('p-'+g.dataset.go)?.scrollIntoView({block:'start'});return}
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
-  if(a==='st'){b.disabled=true;const {error}=await sb.rpc('definir_status',{p_post:id,p_status:b.dataset.v});if(error){alertMsg('Não foi possível salvar.');b.disabled=false;return}posts.find(p=>p.id===id).status=b.dataset.v;keep(render)}
-  if(a==='com'){const t=$('nc-'+id).value.trim();if(!t)return;b.disabled=true;const {data,error}=await sb.from('comentarios').insert({post_id:id,texto:t}).select().single();b.disabled=false;if(error){alertMsg('Não foi possível enviar o comentário.');return}(coms[id]??=[]).push(data);keep(render)}
+  if(a==='st'){b.disabled=true;const {error}=await sb.rpc('definir_status',{p_post:id,p_status:b.dataset.v});if(error){toast('Não foi possível salvar');b.disabled=false;return}posts.find(p=>p.id===id).status=b.dataset.v;keep(render);toast(b.dataset.v==='aprovado'?'Post aprovado':b.dataset.v==='ajustes'?'Ajuste pedido · deixe um comentário':'Status desfeito');if(b.dataset.v==='ajustes')$('nc-'+id)?.focus()}
+  if(a==='com'){const t=$('nc-'+id).value.trim();if(!t)return;b.disabled=true;const {data,error}=await sb.from('comentarios').insert({post_id:id,texto:t}).select().single();b.disabled=false;if(error){toast('Não foi possível enviar');return}(coms[id]??=[]).push(data);keep(render);toast('Comentário enviado')}
   if(a==='delcom'){if(!confirmSafe('Apagar este comentário?'))return;const {error}=await sb.from('comentarios').delete().eq('id',id);if(!error){for(const k in coms)coms[k]=coms[k].filter(c=>c.id!==id);keep(render)}}
   if(a==='newcal')openCalDlg(null);
   if(a==='editcal')openCalDlg(cal);
   if(a==='newpost')openPostDlg(null);
   if(a==='editpost')openPostDlg(posts.find(p=>p.id===id));
 });
-function keep(fn){const y=scrollY;fn();scrollTo(0,y)}
-function alertMsg(t){try{alert(t)}catch(_){console.warn(t)}}
-function confirmSafe(t){try{return confirm(t)}catch(_){return true}}
+function keep(fn){const y=scrollY;fn();scrollTo({top:y,behavior:'instant'})}
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 
-/* calendário */
 let editingCal=null;
-function openCalDlg(c){editingCal=c;$('dCalT').textContent=c?'Editar calendário':'Novo calendário';
+function openCalDlg(c){editingCal=c;$('dCalT').textContent=c?'Editar mensagem':'Novo mês';
   $('cMes').value=c?c.mes.slice(0,7):'';$('cTit').value=c?.titulo||'';$('cMsg').value=c?.mensagem??'Priscila, aqui está o calendário do feed. Em cada publicação você vê a peça (nos Reels, o vídeo completo), a legenda e o porquê da escolha. Se quiser fazer alguma observação, é só comentar no post.';$('cMsgE').textContent='';$('dCal').showModal()}
-$('cMes').addEventListener('change',()=>{if(!$('cTit').value&&$('cMes').value){const [y,m]=$('cMes').value.split('-');const n=new Date(y,m-1,1).toLocaleString('pt-BR',{month:'long'});$('cTit').value=n[0].toUpperCase()+n.slice(1)+' de '+y}});
+$('cMes').addEventListener('change',()=>{if(!$('cTit').value&&$('cMes').value){const [y,m]=$('cMes').value.split('-');$('cTit').value=MESES[+m-1]+' de '+y}});
 $('fCal').addEventListener('submit',async e=>{e.preventDefault();
   const row={mes:$('cMes').value+'-01',titulo:$('cTit').value.trim(),mensagem:$('cMsg').value.trim()};
   const q=editingCal?sb.from('calendarios').update(row).eq('id',editingCal.id).select().single():sb.from('calendarios').insert(row).select().single();
   const {data,error}=await q;if(error){$('cMsgE').className='msg err';$('cMsgE').textContent=error.code==='23505'?'Já existe um calendário para esse mês.':'Não foi possível salvar.';return}
-  $('dCal').close();await loadCals(data.id)});
+  $('dCal').close();toast('Calendário salvo');await loadCals(data.id)});
 
-/* post */
-let editing=null, mlist=[];
+let editing=null,mlist=[];
 function openPostDlg(p){editing=p;$('dPostT').textContent=p?'Editar post':'Novo post';$('pDel').classList.toggle('hidden',!p);
   $('pData').value=p?.data||'';$('pHora').value=p?.hora||'17:30';$('pFmt').value=p?.formato||'Estático';$('pEmp').value=p?.empreendimento||'';
   $('pGt').value=p?.gancho_titulo||'';$('pGp').value=p?.gancho_texto||'';$('pLeg').value=p?.legenda||'';$('pTags').value=p?.hashtags||'';$('pObs').value=p?.observacao_midia||'';
   mlist=(p?.midias||[]).map(m=>({...m}));$('pFiles').value='';$('pMsg').textContent='';drawM();$('dPost').showModal()}
-function drawM(){$('pMlist').innerHTML=mlist.map((m,i)=>{const src=m.file?m.preview:(urls[m.path]||'');return `<div class="mi">${m.tipo==='video'?`<video src="${esc(src)}" muted></video>`:`<img src="${esc(src)}" alt="">`}<button type="button" class="x" data-i="${i}" aria-label="Remover">×</button><div class="o"><button type="button" data-mv="-1" data-i="${i}" aria-label="Mover para a esquerda">‹</button><button type="button" data-mv="1" data-i="${i}" aria-label="Mover para a direita">›</button></div></div>`}).join('')}
+function drawM(){$('pMlist').innerHTML=mlist.map((m,i)=>{const src=m.file?m.preview:(urls[m.path]||'');return `<div class="mi">${m.tipo==='video'?`<video src="${esc(src)}" muted></video>`:`<img src="${esc(src)}" alt="">`}<span class="n">${i+1}</span><button type="button" class="x" data-i="${i}" aria-label="Remover">×</button><div class="o"><button type="button" data-mv="-1" data-i="${i}" aria-label="Mover para a esquerda">‹</button><button type="button" data-mv="1" data-i="${i}" aria-label="Mover para a direita">›</button></div></div>`}).join('')}
 $('pMlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
   if(b.classList.contains('x'))mlist.splice(i,1);else{const j=i+ +b.dataset.mv;if(j<0||j>=mlist.length)return;[mlist[i],mlist[j]]=[mlist[j],mlist[i]]}drawM()});
-$('pFiles').addEventListener('change',e=>{for(const f of e.target.files){mlist.push({file:f,tipo:f.type.startsWith('video')?'video':'imagem',preview:URL.createObjectURL(f)})}e.target.value='';drawM()});
+function addFiles(fs){for(const f of fs){if(f.size>50*1024*1024){$('pMsg').className='msg err';$('pMsg').textContent=`"${f.name}" tem mais de 50 MB. Use uma versão mais leve.`;continue}mlist.push({file:f,tipo:f.type.startsWith('video')?'video':'imagem',preview:URL.createObjectURL(f)})}drawM()}
+$('pFiles').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
+const dr=$('drop');['dragenter','dragover'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.add('over')}));
+['dragleave','drop'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.remove('over')}));
+dr.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
 $('pDel').addEventListener('click',async()=>{if(!editing||!confirmSafe('Excluir este post e os comentários dele?'))return;
   const paths=(editing.midias||[]).map(m=>m.path);if(paths.length)await sb.storage.from('midias').remove(paths);
-  await sb.from('posts').delete().eq('id',editing.id);$('dPost').close();openCal(cal.id)});
+  await sb.from('posts').delete().eq('id',editing.id);$('dPost').close();toast('Post excluído');openCal(cal.id)});
 $('fPost').addEventListener('submit',async e=>{e.preventDefault();const msg=$('pMsg');msg.className='msg';$('pSave').disabled=true;
   try{
     const row={calendario_id:cal.id,data:$('pData').value,hora:$('pHora').value.trim(),formato:$('pFmt').value,empreendimento:$('pEmp').value.trim(),gancho_titulo:$('pGt').value.trim(),gancho_texto:$('pGp').value.trim(),legenda:$('pLeg').value.trim(),hashtags:$('pTags').value.trim(),observacao_midia:$('pObs').value.trim()};
     let id=editing?.id;
     if(!id){const {data,error}=await sb.from('posts').insert(row).select().single();if(error)throw error;id=data.id}
-    const out=[];let k=0;
+    const out=[];let k=0;const tot=mlist.filter(m=>m.file).length;
     for(const m of mlist){
-      if(m.file){k++;msg.textContent=`Enviando arquivo ${k}…`;
+      if(m.file){k++;msg.textContent=`Enviando arquivo ${k} de ${tot}…`;
         const ext=(m.file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'');
         const path=`${cal.id}/${id}/${Date.now()}-${k}.${ext}`;
         const {error}=await sb.storage.from('midias').upload(path,m.file,{contentType:m.file.type,upsert:false});if(error)throw error;
@@ -347,8 +474,8 @@ $('fPost').addEventListener('submit',async e=>{e.preventDefault();const msg=$('p
     const removed=(editing?.midias||[]).map(m=>m.path).filter(p=>!out.some(o=>o.path===p));
     if(removed.length)await sb.storage.from('midias').remove(removed);
     const {error}=await sb.from('posts').update({...row,midias:out}).eq('id',id);if(error)throw error;
-    $('dPost').close();await openCal(cal.id);
-  }catch(err){msg.className='msg err';msg.textContent='Não foi possível salvar. '+(err?.message||'')}
+    $('dPost').close();toast('Post salvo');await openCal(cal.id);
+  }catch(err){msg.className='msg err';msg.textContent='Não foi possível salvar. '+(/maximum allowed size/i.test(err?.message||'')?'O arquivo passou de 50 MB.':(err?.message||''))}
   finally{$('pSave').disabled=false}
 });
 
